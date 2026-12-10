@@ -14,3 +14,9 @@ what i found
 Next
 1. I added types according to UI requirements in types/api.ts
 
+
+Next
+1. I added API layer in `/Users/deepaksisodiya/office/merkle-games-api/client/app/services/gameApi.ts` to fetch all id for any given date range
+2. I consumed the API in index.vue to check if it works fine and renders all id corretly
+3. Next I added one util function in `utils/pickRandom`.ts to select random numbers for given input
+4. I added some unit test to verify pickRandom method
