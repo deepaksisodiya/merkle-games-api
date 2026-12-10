@@ -23,3 +23,11 @@ Next
 5. I used `pickRandom` in index.vue to show only 15 random numbers
 6. I written one more service layer `fetchGameById` in `services/gameApi.ts` which fetch game details from id
 7. now modified the index.vue to use fetchGameById to fetch game details of 15 random game, and showing title
+
+8. API do not have averageRating field so i created averageRating method and its unit test
+9. APi gives 4 images types, cover, screenshot, Artwork, we have to pick the cover image with base url, that logic lives in coverImageUrl.
+10. Added toGameCard to turning API data into card data to show on UI
+
+## At this point, data layer is done
+
+11. Added game details on the home page
