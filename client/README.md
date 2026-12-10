@@ -20,3 +20,6 @@ Next
 2. I consumed the API in index.vue to check if it works fine and renders all id corretly
 3. Next I added one util function in `utils/pickRandom`.ts to select random numbers for given input
 4. I added some unit test to verify pickRandom method
+5. I used `pickRandom` in index.vue to show only 15 random numbers
+6. I written one more service layer `fetchGameById` in `services/gameApi.ts` which fetch game details from id
+7. now modified the index.vue to use fetchGameById to fetch game details of 15 random game, and showing title

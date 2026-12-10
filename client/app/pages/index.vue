@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { fetchGameIdsByDateRange } from '~/services/gameApi';
+import { fetchGameIdsByDateRange, fetchGameById } from '~/services/gameApi';
+import { pickRandom } from '~/utils/pickRandom';
 
-const { data: ids, pending, error } = await useAsyncData("gameIds", async () => {
-    const gameIds = await fetchGameIdsByDateRange("2015-01-01", "2017-12-31");
-    return gameIds;
+const { data: games, pending, error } = await useAsyncData("gameIds", async () => {
+    const apiBase = useRuntimeConfig().public.apiBase;
+    const gameIds = await fetchGameIdsByDateRange(apiBase, "2015-01-01", "2017-12-31");
+    const randomIds = pickRandom(gameIds, 15);
+    const games = await Promise.all(randomIds.map(id => fetchGameById(apiBase, id)));
+    return games;
 });
 </script>
 
@@ -15,10 +19,10 @@ const { data: ids, pending, error } = await useAsyncData("gameIds", async () => 
 
     <p v-else-if="error">Something went wrong: {{ error.message }}</p>
 
-    <template v-else-if="ids">
-      <p>Found {{ ids.length }} games</p>
+    <template v-else-if="games">
+      <p>Found {{ games.length }} games</p>
       <ul>
-        <li v-for="id in ids" :key="id">{{ id }}</li>
+        <li v-for="game in games" :key="game.id">{{ game.title }}</li>
       </ul>
     </template>
   </main>

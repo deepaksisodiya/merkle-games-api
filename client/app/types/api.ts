@@ -39,3 +39,8 @@ export interface ApiGame {
   images: ApiImage[];
   reviews: ApiReview[];
 }
+
+
+export interface GameResponse {
+  data: ApiGame
+}
