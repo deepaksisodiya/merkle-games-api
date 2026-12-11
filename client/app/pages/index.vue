@@ -25,7 +25,7 @@ const { data: games, pending, error } = await useAsyncData("gameIds", async () =
       <ul>
         <li v-for="game in games" :key="game.id">
           <article>
-            <img v-if="game.imageUrl" :src="game.imageUrl" :alt="game.title" width="300" height="400" loading="lazy" />
+            <img v-if="game.imageUrl" :src="game.imageUrl" :alt="game.title" loading="lazy" />
           </article>
           <h2>{{ game.title }}</h2>
           <p>Rating: {{ game.averageRating }}</p>
@@ -36,3 +36,50 @@ const { data: games, pending, error } = await useAsyncData("gameIds", async () =
     </template>
   </main>
 </template>
+
+<style lang="scss" scoped>
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0
+}
+
+li {
+  // 4 per row for desktop
+  flex: 0 0 calc((100% - 3 * 1.5rem) / 4);
+
+  // 2 per row - for tablet
+  @media (max-width: 1023px) {
+    flex-basis: calc((100% - 1.5rem) / 2); //   → 2 per row
+  }
+
+  // 1 per row for mobiel
+  @media (max-width: 639px) {
+    flex-basis: 100%;
+  }
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 0.5rem;
+}
+</style>
