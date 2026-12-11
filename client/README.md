@@ -36,3 +36,11 @@ Next
 14. added formatRating method and used it in home page
 15. adding fallback images if imapge url is not present
 16. SVG fallback image i have taken from online - public/images/game-fallback.svg
+17. added fallback image if image url is null 
+
+assumptions i have taken
+1. Newest first for release date sorting option. it is not in requirements
+
+
+18. Created a sortCards.ts method for sorting the games card using rating and release date
+19. Using it on the index.vue for sorting the card. created dropdown UI for it

@@ -4,6 +4,7 @@ import { pickRandom } from '~/utils/pickRandom';
 import { formatDate } from '~/utils/formatDate';
 import { toGameCard } from '~/utils/toGameCard';
 import { formatRating } from '~/utils/formatRating';
+import { sortCards } from './../utils/sortCards';
 
 const { data: games, pending, error } = await useAsyncData("homeGames", async () => {
   const apiBase = useRuntimeConfig().public.apiBase;
@@ -21,6 +22,14 @@ function onImageError(event: Event) {
     target.src = FALLBACK_IMAGE;
   }
 }
+
+const sortKey = ref("rating" as SortKey);
+
+const sortedGames = computed(() => {
+  if (!games.value) return [];
+  return sortCards(games.value, sortKey.value);
+})
+
 </script>
 
 <template>
@@ -31,19 +40,26 @@ function onImageError(event: Event) {
 
     <p v-else-if="error">Something went wrong: {{ error.message }}</p>
 
-    <template v-else-if="games">
-      <p>Found {{ games.length }} games</p>
+    <template v-else-if="sortedGames">
+      <p>Found {{ sortedGames.length }} sortedGames</p>
+      <div>
+        <label for="sorting">Sort by</label>
+        <select id="sorting" v-model="sortKey">
+          <option value="rating">Rating</option>
+          <option value="releaseDate">Release Date</option>
+        </select>
+      </div>
       <ul>
-        <li v-for="game in games" :key="game.id">
+        <li v-for="sortedGame in sortedGames" :key="sortedGame.id">
           <article>
-            <img :src="game.imageUrl ?? FALLBACK_IMAGE" :alt="`cover for ${game.title}`" width="300" height="400"
+            <img :src="sortedGame.imageUrl ?? FALLBACK_IMAGE" :alt="`cover for ${sortedGame.title}`" width="300" height="400"
               loading="lazy" @error="onImageError" />
           </article>
-          <h2>{{ game.title }}</h2>
-          <p>Rating: {{ formatRating(game.averageRating, game.ratingsCount) }}</p>
-          <p>Genre: {{ game.genre ?? 'Unknown' }}</p>
+          <h2>{{ sortedGame.title }}</h2>
+          <p>Rating: {{ formatRating(sortedGame.averageRating, sortedGame.ratingsCount) }}</p>
+          <p>Genre: {{ sortedGame.genre ?? 'Unknown' }}</p>
 
-          <p>Released: <time :datetime="game.releaseDate">{{ formatDate(game.releaseDate) }}</time></p>
+          <p>Released: <time :datetime="sortedGame.releaseDate">{{ formatDate(sortedGame.releaseDate) }}</time></p>
         </li>
       </ul>
     </template>
