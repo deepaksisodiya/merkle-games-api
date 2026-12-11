@@ -40,7 +40,7 @@ const sortedGames = computed(() => {
 
     <p v-else-if="error">Something went wrong: {{ error.message }}</p>
 
-    <template v-else-if="sortedGames">
+    <template v-else-if="games">
       <p>Found {{ sortedGames.length }} sortedGames</p>
       <div>
         <label for="sorting">Sort by</label>
@@ -52,14 +52,19 @@ const sortedGames = computed(() => {
       <ul>
         <li v-for="sortedGame in sortedGames" :key="sortedGame.id">
           <article>
-            <img :src="sortedGame.imageUrl ?? FALLBACK_IMAGE" :alt="`cover for ${sortedGame.title}`" width="300" height="400"
-              loading="lazy" @error="onImageError" />
-          </article>
-          <h2>{{ sortedGame.title }}</h2>
-          <p>Rating: {{ formatRating(sortedGame.averageRating, sortedGame.ratingsCount) }}</p>
-          <p>Genre: {{ sortedGame.genre ?? 'Unknown' }}</p>
+            <img :src="sortedGame.imageUrl ?? FALLBACK_IMAGE" :alt="`cover for ${sortedGame.title}`" width="300"
+              height="400" loading="lazy" @error="onImageError" />
+            <h2>
+              <NuxtLink :to="`/games/${sortedGame.id}`">
+                {{ sortedGame.title }}
+              </NuxtLink>
+            </h2>
+            <p>Rating: {{ formatRating(sortedGame.averageRating, sortedGame.ratingsCount) }}</p>
+            <p>Genre: {{ sortedGame.genre ?? 'Unknown' }}</p>
 
-          <p>Released: <time :datetime="sortedGame.releaseDate">{{ formatDate(sortedGame.releaseDate) }}</time></p>
+            <p>Released: <time :datetime="sortedGame.releaseDate">{{ formatDate(sortedGame.releaseDate) }}</time></p>
+          </article>
+
         </li>
       </ul>
     </template>
