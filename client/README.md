@@ -16,7 +16,7 @@ Next
 
 
 Next
-1. I added API layer in `/Users/deepaksisodiya/office/merkle-games-api/client/app/services/gameApi.ts` to fetch all id for any given date range
+1. I added API layer in `app/services/gameApi.ts` to fetch all id for any given date range
 2. I consumed the API in index.vue to check if it works fine and renders all id corretly
 3. Next I added one util function in `utils/pickRandom`.ts to select random numbers for given input
 4. I added some unit test to verify pickRandom method
@@ -30,4 +30,9 @@ Next
 
 ## At this point, data layer is done
 
-11. Added game details on the home page
+11. Added game details card on the home page
+12. Now, added some CSS to make it look like cards
+13. added `utils/formatDate.ts` and used it in home page
+14. added formatRating method and used it in home page
+15. adding fallback images if imapge url is not present
+16. SVG fallback image i have taken from online - public/images/game-fallback.svg

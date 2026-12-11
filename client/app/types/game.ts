@@ -1,4 +1,3 @@
-// Game Card interface for displaying game information in a card format
 export interface GameCard {
   id: number
   title: string
