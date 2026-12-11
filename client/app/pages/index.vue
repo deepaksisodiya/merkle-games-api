@@ -30,7 +30,8 @@ const { data: games, pending, error } = await useAsyncData("gameIds", async () =
           <h2>{{ game.title }}</h2>
           <p>Rating: {{ game.averageRating }}</p>
           <p>Genre: {{ game.genre ?? 'Unknown' }}</p>
-          <p>Released: {{ game.releaseDate ?? 'Unknown' }}</p>
+
+          <p>Released: <time :datetime="game.releaseDate">{{  formatDate(game.releaseDate)  }}</time></p>
         </li>
       </ul>
     </template>
